@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бердибек & Айзада | Үйлөнүү тою</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:#f5f3e9;
+ color:#425b48;
+ text-align:center;
+}
+.screen{
+ min-height:100vh;
+ padding:30px 18px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+}
+#envelopeScreen{
+ background:linear-gradient(145deg,#fffdf5,#e9e3d2);
+}
+.envelope{
+ width:280px;
+ height:180px;
+ position:relative;
+ background:#eee7d7;
+ border:1px solid #c4a76b;
+ box-shadow:0 12px 35px #0002;
+ cursor:pointer;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.envelope:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(140deg,transparent 49%,#d7c9ad 50%);
+}
+.seal{
+ position:relative;
+ z-index:2;
+ width:48px;height:48px;
+ border-radius:50%;
+ background:#bd9b55;
+ color:white;
+ display:grid;
+ place-items:center;
+ font-size:22px;
+ box-shadow:0 2px 8px #0003;
+}
+.envelope.open .seal{opacity:0}
+h1{
+ font-size:38px;
+ font-weight:normal;
+ color:#a88a50;
+}
+button{
+ background:#637b62;
+ color:white;
+ border:0;
+ padding:14px 25px;
+ border-radius:30px;
+ font-size:16px;
+ margin:8px;
+ cursor:pointer;
+}
+#invitation{display:none}
+.hero{
+ width:100%;
+ max-width:430px;
+ height:480px;
+ object-fit:cover;
+ border-radius:180px 180px 12px 12px;
+}
+.section{padding:35px 12px}
+.names{font-size:42px;color:#a88a50}
+.date{font-size:25px;margin:20px}
+.timer{
+ display:flex;
+ gap:9px;
+ justify-content:center;
+ flex-wrap:wrap;
+}
+.timer div{
+ background:#e8eadf;
+ padding:14px;
+ border-radius:12px;
+ min-width:65px;
+}
+.timer b{display:block;font-size:25px}
+hr{width:60%;border:0;border-top:1px solid #c8b98f}
+</style>
+</head>
+
+<body>
+
+<section class="screen" id="envelopeScreen">
+ <p>Сизге өзгөчө чакыруу келди</p>
+ <div class="envelope" id="envelope" onclick="openInvite()">
+  <div class="seal">B&A</div>
+ </div>
+ <p>💌 Чакыруу барагын ачуу үчүн басыңыз</p>
+</section>
+
+<main id="invitation">
+
+<section class="screen">
+ <p>Сүйүү менен башталган жаңы өмүр...</p>
+ <img class="hero" src="couple.jpg" alt="Жаш жубайлар">
+ <div class="names">Бердибек & Айзада</div>
+ <p>Биздин кубанычыбызга ортоктош болуңуз!</p>
+</section>
+
+<hr>
+
+<section class="section">
+ <h1>Тойго чакырабыз!</h1>
+ <p>Урматтуу жакындарыбыз, сиздерди биздин үйлөнүү тоюбуздун кадырлуу коногу болууга чакырабыз.</p>
+ <div class="date">5-декабрь, 2026-жыл</div>
+ <p>📍 Ош шаары, «Касиет» кафе</p>
+ <p>🕕 Саат 18:00</p>
+</section>
+
+<hr>
+
+<section class="section">
+ <h1>Тойго чейин</h1>
+ <div class="timer">
+  <div><b id="days">0</b>Күн</div>
+  <div><b id="hours">0</b>Саат</div>
+  <div><b id="minutes">0</b>Мүнөт</div>
+  <div><b id="seconds">0</b>Секунд</div>
+ </div>
+</section>
+
+<hr>
+
+<section class="section">
+ <h1>Сизди күтөбүз!</h1>
+ <p>Биздин кубанычыбызды бөлүшүүгө келесизби?</p>
+ <button onclick="answer('Ооба, сөзсүз барам! ❤️')">Ооба, барабыз ❤️</button>
+ <button onclick="answer('Тилекке каршы, келе албайбыз.')">Келе албайбыз</button>
+ <p id="response"></p>
+</section>
+
+<section class="section">
+ <p>Сүйүү менен,</p>
+ <div class="names">Бердибек & Айзада</div>
+ <p>🤍 05.12.2026 🤍</p>
+</section>
+
+</main>
+
+<audio id="music" loop src="song.mp3"></audio>
+<button id="musicBtn" style="display:none" onclick="toggleMusic()">🎵 Музыка</button>
+
+<script>
+function openInvite(){
+ document.getElementById('envelope').classList.add('open');
+ document.getElementById('envelopeScreen').style.display='none';
+ document.getElementById('invitation').style.display='block';
+ document.getElementById('musicBtn').style.display='block';
+ document.getElementById('music').play().catch(()=>{});
+}
+
+function toggleMusic(){
+ const music=document.getElementById('music');
+ if(music.paused) music.play();
+ else music.pause();
+}
+
+function answer(value){
+ document.getElementById('response').innerText=value;
+}
+
+function updateTimer(){
+ const target=new Date('2026-12-05T18:00:00+06:00');
+ const diff=target-new Date();
+ if(diff<=0){
+  ['days','hours','minutes','seconds'].forEach(id=>{
+   document.getElementById(id).innerText='0';
+  });
+  return;
+ }
+ document.getElementById('days').innerText=Math.floor(diff/86400000);
+ document.getElementById('hours').innerText=Math.floor(diff%86400000/3600000);
+ document.getElementById('minutes').innerText=Math.floor(diff%3600000/60000);
+ document.getElementById('seconds').innerText=Math.floor(diff%60000/1000);
+}
+updateTimer();
+setInterval(updateTimer,1000);
+</script>
+
+</body>
+</html>
